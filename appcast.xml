@@ -4,14 +4,15 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.4</title>
-      <pubDate>Wed, 09 Dec 2026 23:17:55 +0000</pubDate>
-      <sparkle:version>4</sparkle:version>
-      <sparkle:shortVersionString>0.4</sparkle:shortVersionString>
+      <title>Airborne 0.5</title>
+      <pubDate>Wed, 09 Dec 2026 23:43:36 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>0.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.4</h3><ul><li>Airborne now updates itself. When a new version is out, it asks if you want to install it.</li>
-<li>Check for Updates is in the Airborne menu, and automatic checks can be turned off in Settings, General.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.4-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="4EqBpk5IHoP2mRAbl5Eyw8fzmZTFmSfLfiEJbqAPizYwbuw1ogV/x87c0J8HP3LbZYHjs/yDXhnba3kec4eCDQ==" length="6286876"/>
+      <description><![CDATA[<h3>New in Airborne 0.5</h3><ul><li>The zoom buttons on the flight map work while following your plane, and zoom smoothly.</li>
+<li>Switching between following the plane and the whole journey now glides smoothly.</li>
+<li>Your plane is always drawn above the airport dots.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.5-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="IArYpAkwmFlCuBsGUl9D8txNJRA294uwk//IJTuejk+FKt23c0LElmx/QY74aQurYswrxJoi3tsuRBUYG/FnDQ==" length="6323845"/>
     </item>
   </channel>
 </rss>
