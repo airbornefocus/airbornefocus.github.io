@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Airborne updates</title>
+    <link>https://airbornefocus.github.io</link>
+    <item>
+      <title>Airborne 0.4</title>
+      <pubDate>Wed, 09 Dec 2026 23:17:55 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h3>New in Airborne 0.4</h3><ul><li>Airborne now updates itself. When a new version is out, it asks if you want to install it.</li>
+<li>Check for Updates is in the Airborne menu, and automatic checks can be turned off in Settings, General.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.4-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="4EqBpk5IHoP2mRAbl5Eyw8fzmZTFmSfLfiEJbqAPizYwbuw1ogV/x87c0J8HP3LbZYHjs/yDXhnba3kec4eCDQ==" length="6286876"/>
+    </item>
+  </channel>
+</rss>
