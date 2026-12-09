@@ -17,6 +17,14 @@
   <meta property="og:image:alt" content="The Airborne app icon next to a plane window showing a boarding pass from Vancouver to Portland.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Phones and tablets get a "for Mac" note instead of the download. (iPads report as a Mac, but with touch.)
+    (function () {
+      var ua = navigator.userAgent;
+      var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+      if (/iPhone|iPad|iPod|Android|Mobile/i.test(ua) || touchMac) document.documentElement.classList.add("not-mac");
+    })();
+  </script>
   <script src="motion.js" defer></script>
   <script src="demo.js" defer></script>
   <script src="site.js" defer></script>
@@ -49,8 +57,14 @@
         <p class="subtitle">Focus Flights</p>
         <p class="lead">Turn focus time into a flight. Pick a task and a time, board your flight, and stay in your seat until you land.</p>
         <div class="actions">
-          <a class="button big" href="https://github.com/airbornefocus/airbornefocus.github.io/releases/latest/download/Airborne.zip">Download the free beta</a>
-          <p class="small secondary">For Macs with macOS 26 or later. Every feature is free during the beta.<br><a href="#install">How to open it</a></p>
+          <div class="for-mac">
+            <a class="button big" href="https://github.com/airbornefocus/airbornefocus.github.io/releases/latest/download/Airborne.zip">Download the free beta</a>
+            <p class="small secondary">For Macs with macOS 26 or later. Every feature is free during the beta.<br><a href="#install">How to open it</a></p>
+          </div>
+          <div class="for-phone card">
+            <h3>Airborne is for Mac</h3>
+            <p class="secondary">Open this page on your Mac to download the free beta. It needs macOS 26 or later.</p>
+          </div>
         </div>
         <div class="demo" id="demo">
           <div class="plane-window" data-state="boarding">
