@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airborne: Focus Flights for Mac</title>
+  <meta name="description" content="Airborne turns focus time into a flight. Pick a task and a time, board, and take off. A focus timer for Mac. Free to download.">
+  <link rel="icon" href="images/icon.png">
+  <!-- Link preview for iMessage, Instagram and others. These need the full web address once the site is online (step 12). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Airborne: Focus Flights for Mac">
+  <meta property="og:description" content="Turn focus time into a flight. Pick a task and a time, board, and take off.">
+  <meta property="og:url" content="https://airbornefocus.github.io/">
+  <meta property="og:image" content="https://airbornefocus.github.io/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Airborne app icon next to a plane window showing a boarding pass from Vancouver to Portland.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
+  <script src="demo.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="images/icon.png" alt="">Airborne</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+      <div class="links" id="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#install">Beta</a>
+        <a href="#pro">Pro</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="wrap">
+        <img class="icon" src="images/icon.png" alt="The Airborne app icon: a plane window with a plane and a cloud outside.">
+        <h1>Airborne</h1>
+        <p class="subtitle">Focus Flights</p>
+        <p class="lead">Turn focus time into a flight. Pick a task and a time, board your flight, and stay in your seat until you land.</p>
+        <div class="actions">
+          <a class="button big" href="https://github.com/airbornefocus/airbornefocus.github.io/releases/latest/download/Airborne.zip">Download the free beta</a>
+          <p class="small secondary">For Macs with macOS 26 or later. Every feature is free during the beta.<br><a href="#install">How to open it</a></p>
+        </div>
+        <div class="demo" id="demo">
+          <div class="plane-window" data-state="boarding">
+            <div class="recess"></div>
+            <div class="pane">
+              <div class="sky" aria-hidden="true">
+                <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+              </div>
+
+              <!-- Before take-off: the boarding pass on the glass. -->
+              <div class="glass-card pass">
+                <div class="codes">
+                  <div><b>YVR</b><small>Vancouver</small></div>
+                  <span class="mini-route" aria-hidden="true"></span>
+                  <div><b>PDX</b><small>Portland</small></div>
+                </div>
+                <label class="field">
+                  <small>Task</small>
+                  <input id="demo-task" type="text" maxlength="40" placeholder="Biology: chapter 4 notes" autocomplete="off">
+                </label>
+                <div class="grid">
+                  <div class="field"><small>Flight</small><b>AB 302</b></div>
+                  <div class="field"><small>Seat</small><b>25F</b></div>
+                  <div class="field"><small>Class</small><b>Study</b></div>
+                  <div class="field"><small>Flight time</small><b>45 sec</b></div>
+                </div>
+              </div>
+
+              <!-- In flight: the timer, like the app. -->
+              <div class="glass-card flight" aria-live="polite">
+                <p class="task" id="demo-flying-task">Biology: chapter 4 notes</p>
+                <p class="clock" id="demo-clock">0:45</p>
+                <p class="leg" id="demo-leg">Leg 1 of 2, then a short layover</p>
+                <div class="track"><span class="fill" id="demo-fill"></span><svg class="plane" id="demo-plane" viewBox="-13 -10 26 20" aria-hidden="true"><path d="M10 0 Q10 -1.5 8 -1.5 L3 -1.5 L-2 -9 L-5 -9 L-2.5 -1.5 L-7 -1.5 L-9 -4.5 L-10.5 -4.5 L-9.5 0 L-10.5 4.5 L-9 4.5 L-7 1.5 L-2.5 1.5 L-5 9 L-2 9 L3 1.5 L8 1.5 Q10 1.5 10 0 Z"/></svg></div>
+                <div class="ends"><span>YVR</span><span>PDX</span></div>
+                <button class="give-up" id="demo-give-up" type="button"><span class="hold-fill"></span><span class="label">Hold to give up</span></button>
+              </div>
+
+              <!-- Landed or diverted. -->
+              <div class="glass-card done">
+                <p class="title" id="demo-done-title">Welcome to Portland</p>
+                <p class="secondary" id="demo-done-text">45 seconds of focus. Now picture 50 minutes.</p>
+                <button class="button" id="demo-again" type="button">Fly Again</button>
+              </div>
+
+              <div class="shade" id="demo-shade" role="button" tabindex="0"
+                   aria-label="Window shade. Pull it all the way down and let go to take off, or press Enter.">
+                <span class="shade-text" id="demo-shade-text"></span>
+                <span class="lip"><span class="grip"></span></span>
+              </div>
+              <div class="edge-shadow" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="hint" id="demo-hint">Try it: pull the shade all the way down and let go.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>How a flight works</h2>
+          <p class="secondary">Three steps, and you're in the air.</p>
+        </div>
+        <figure class="route" aria-hidden="true">
+          <svg viewBox="0 0 800 160">
+            <path class="route-track" d="M60 110 Q400 -20 740 110"/>
+            <path class="route-line" d="M60 110 Q400 -20 740 110"/>
+            <circle class="route-end" cx="60" cy="110" r="6"/>
+            <circle class="route-end to" cx="740" cy="110" r="6"/>
+            <text x="60" y="152" text-anchor="middle">YVR</text>
+            <text class="to" x="740" y="152" text-anchor="middle">PDX</text>
+            <g class="route-plane" transform="translate(60 110)">
+              <circle r="18" class="route-plane-bg"/>
+              <path d="M10 0 Q10 -1.5 8 -1.5 L3 -1.5 L-2 -9 L-5 -9 L-2.5 -1.5 L-7 -1.5 L-9 -4.5 L-10.5 -4.5 L-9.5 0 L-10.5 4.5 L-9 4.5 L-7 1.5 L-2.5 1.5 L-5 9 L-2 9 L3 1.5 L8 1.5 Q10 1.5 10 0 Z"/>
+            </g>
+          </svg>
+        </figure>
+        <div class="steps">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>Pick a task and a time</h3>
+            <p class="secondary">Write what you're working on and how long you want to focus. Airborne finds a real destination that's about that far away.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>Board your flight</h3>
+            <p class="secondary">Get your boarding pass, choose a seat for study, work, reading or creative time, and take off.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>Land with it done</h3>
+            <p class="secondary">Watch your plane cross the map. Long flights get short layovers to rest. Every landing goes in your logbook.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="feature">
+          <div class="text">
+            <h2>Always one click away</h2>
+            <p class="secondary">Your flight lives in the menu bar: time left, your checklist and where you're headed. Close the window and the flight keeps going.</p>
+          </div>
+          <div class="shot">
+            <img src="images/menubar.png" width="530" height="944" alt="The Airborne menu bar panel showing 24 minutes left on a flight to Portland and a checklist.">
+          </div>
+        </div>
+
+        <div class="feature flip">
+          <div class="text">
+            <span class="soon">Coming later</span>
+            <h2>Fly with friends</h2>
+            <p class="secondary">Soon you'll see when your friends are flying, how long they have left and where they're going. Never what they're working on. Want some quiet? Fly invisibly.</p>
+          </div>
+          <div class="shot">
+            <img src="images/friends.png" width="800" height="1000" alt="The Friends window: three friends in the air, one on a layover, and an invite button.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>Go further with Airborne Pro</h2>
+          <p class="secondary">Everything you need to focus is free. Pro is for people who fly every day.</p>
+        </div>
+        <ul class="benefits">
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 14V8h3v6zm4.5 0V4h3v10zM11 14V1h3v13z"/></svg></span>
+            <div><h3>See your focus grow</h3><p class="secondary">Focus time, streaks and distance flown, week by week.</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" d="M3.5 3.5l9 9"/></svg></span>
+            <div><h3>Stay in the cockpit</h3><p class="secondary">Distracting apps are blocked during flights, and free again on layovers.</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg></span>
+            <div><h3>Watch each flight back</h3><p class="secondary">The black box turns your camera into a short timelapse of the flight. It never leaves your Mac.</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M6 3l8-2v9.5a2 2 0 1 1-1.5-1.94V4.2L7.5 5.4v7.1a2 2 0 1 1-1.5-1.94z"/></svg></span>
+            <div><h3>Fly to your own music</h3><p class="secondary">Play, pause and skip Spotify without leaving your flight.</p></div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1a5 5 0 0 1 5 5c0 3.5-5 9-5 9S3 9.5 3 6a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span>
+            <div><h3>Take off from your city</h3><p class="secondary">Choose your home airport, and every flight departs from there.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>Simple pricing</h2>
+          <p class="secondary">Everything is free during the beta. After launch, try Pro free for 14 days. No card needed.</p>
+        </div>
+        <div class="plans">
+          <div class="card plan">
+            <h3>Free</h3>
+            <p class="price">US$0</p>
+            <ul>
+              <li>Unlimited flights with the map</li>
+              <li>A checklist for every flight</li>
+              <li>Menu bar timer</li>
+              <li>Layovers to rest</li>
+              <li>Logbook of every flight</li>
+            </ul>
+          </div>
+          <div class="card plan pro">
+            <h3>Airborne Pro</h3>
+            <p class="price">US$19.99 <span>a year</span></p>
+            <p class="secondary">or US$2.99 a month. Cancel any time.</p>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Stats</li>
+              <li>App blocking</li>
+              <li>Black box timelapse</li>
+              <li>Spotify controls</li>
+              <li>Your own home airport</li>
+            </ul>
+            <span class="button" aria-disabled="true">Coming at launch</span>
+          </div>
+        </div>
+        <div class="card invite">
+          <span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 7h12v2.5H2zm1 3.5h4.25V15H3zm5.75 0H13V15H8.75zM8 6.5C6.5 3 4 3 4 4.5S6 6.5 8 6.5zm0 0c1.5-3.5 4-3.5 4-2S10 6.5 8 6.5z"/></svg></span>
+          <p><span class="soon">Coming later</span> <strong>Fly with friends, and invite them for free Pro.</strong> <span class="secondary">See when friends are flying, free for everyone. Each friend who joins from your invite gives you both a free month of Pro, up to 12 months.</span></p>
+        </div>
+        <p class="small secondary center" style="margin-top: var(--s-l)">Prices in US dollars, for after launch. Sales tax is added at checkout where required. You'll pay on this website and get a license key by email, then paste it into Airborne to turn on Pro.</p>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>Opening the beta</h2>
+          <p class="secondary">Airborne isn't checked by Apple yet, so the first time you open it, macOS asks you to confirm. You only do this once.</p>
+        </div>
+        <div class="steps four">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>Move it to Applications</h3>
+            <p class="secondary">Open the download to unzip it. Drag Airborne into your Applications folder.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>Open it once</h3>
+            <p class="secondary">Double-click Airborne. macOS shows &ldquo;Airborne&rdquo; Not Opened. Click Done, not the blue Move to Trash button.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>Allow it in Settings</h3>
+            <p class="secondary">Open System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway next to Airborne.</p>
+          </div>
+          <div class="card">
+            <div class="num">4</div>
+            <h3>Confirm</h3>
+            <p class="secondary">Click Open Anyway again and enter your Mac password. From now on, Airborne opens normally.</p>
+          </div>
+        </div>
+        <p class="small secondary center" style="margin-top: var(--s-l)">The warning appears because the beta isn't notarized by Apple yet, not because anything was found. The full version will be, so this step goes away at launch.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head center">
+          <h2>Your flights stay yours</h2>
+        </div>
+        <div class="promise">
+          <div><h3>No ads, ever</h3><p class="secondary">A focus app shouldn't distract you.</p></div>
+          <div><h3>No tracking</h3><p class="secondary">No analytics and no account to sign up for.</p></div>
+          <div><h3>Stays on your Mac</h3><p class="secondary">Flights, tasks and black box clips are kept on your Mac.</p></div>
+          <div><h3>Works offline</h3><p class="secondary">Only the map needs the internet.</p></div>
+        </div>
+        <p class="center" style="margin-top: var(--s-xl)"><a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap narrow">
+        <div class="section-head center">
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Which Macs does Airborne work on?</summary>
+            <p>Any Mac running macOS 26 or later.</p>
+          </details>
+          <details>
+            <summary>What happens to my flights when the beta ends?</summary>
+            <p>They stay. Your logbook, tasks and settings carry over to the full version. Your 14-day free trial of Pro starts when you first open the full version, not during the beta.</p>
+          </details>
+          <details>
+            <summary>How do I get a newer beta?</summary>
+            <p>Download it again from this page and drag it into Applications to replace the old one. Your flights stay.</p>
+          </details>
+          <details>
+            <summary>What happens when the free trial ends?</summary>
+            <p>Nothing is charged. Airborne switches to the free plan, and your flights, tasks and logbook stay. Stats, app blocking, the black box, Spotify controls and the home airport setting need Pro.</p>
+          </details>
+          <details>
+            <summary>Does it work without the internet?</summary>
+            <p>Yes. Flights, tasks, the timer and the logbook all work offline. Without internet, the map is replaced by a simple progress line.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. There's nothing to sign up for. When friends arrive, they'll connect through your Apple iCloud account, which your Mac already has.</p>
+          </details>
+          <details>
+            <summary>Will my friends see what I'm working on?</summary>
+            <p>No. When friends arrive, they'll only see that you're flying, your time left (or a layover) and your destination. Turn on "Fly invisibly" to hide even that.</p>
+          </details>
+          <details>
+            <summary>How does the license key work?</summary>
+            <p>Pro goes on sale at launch. After you buy it on this website, you get an email with your key. In Airborne, open Settings, click Airborne Pro, then Enter License Key.</p>
+          </details>
+          <details>
+            <summary>How do I cancel?</summary>
+            <p>Once Pro is on sale, use the link in your purchase email. Pro keeps working until the end of the time you paid for.</p>
+          </details>
+          <details>
+            <summary>Does the black box upload my camera?</summary>
+            <p>No. The black box is off until you switch it on. Its clips are made and kept on your Mac, and you can delete them any time.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Airborne: Focus Flights</span>
+      <div class="links">
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:removed">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
