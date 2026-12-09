@@ -18,11 +18,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=2">
   <script>
-    // Phones and tablets get a "for Mac" note instead of the download. (iPads report as a Mac, but with touch.)
+    // Anything that isn't a Mac (phones, tablets, Windows, Chromebooks, Linux) gets a "for Mac" note
+    // instead of the download. iPads report as a Mac, but have touch and iOS's navigator.standalone.
     (function () {
-      var ua = navigator.userAgent;
-      var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
-      if (/iPhone|iPad|iPod|Android|Mobile/i.test(ua) || touchMac) document.documentElement.classList.add("not-mac");
+      var iPad = navigator.maxTouchPoints > 1 && "standalone" in navigator;
+      var isMac = /Macintosh/.test(navigator.userAgent) && !iPad;
+      if (!isMac) document.documentElement.classList.add("not-mac");
     })();
   </script>
   <script src="motion.js?v=2" defer></script>
