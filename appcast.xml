@@ -4,15 +4,15 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.5</title>
-      <pubDate>Wed, 09 Dec 2026 23:43:36 +0000</pubDate>
-      <sparkle:version>5</sparkle:version>
-      <sparkle:shortVersionString>0.5</sparkle:shortVersionString>
+      <title>Airborne 0.6</title>
+      <pubDate>Thu, 10 Dec 2026 02:52:01 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.6</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.5</h3><ul><li>The zoom buttons on the flight map work while following your plane, and zoom smoothly.</li>
-<li>Switching between following the plane and the whole journey now glides smoothly.</li>
-<li>Your plane is always drawn above the airport dots.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.5-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="IArYpAkwmFlCuBsGUl9D8txNJRA294uwk//IJTuejk+FKt23c0LElmx/QY74aQurYswrxJoi3tsuRBUYG/FnDQ==" length="6323845"/>
+      <description><![CDATA[<h3>New in Airborne 0.6</h3><ul><li>Choose your seat: after Check in, a whole plane flies in and you pick a first class seat. Each row is a class: Study, Work, Reading or Creative.</li>
+<li>Continue sends the plane off and brings in your window.</li>
+<li>App blocking is now called Airplane mode.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.6-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="jCAuVKW331O8OsTuxyy3Mjiv9UkLHLwSYbVOZ+d7yklSg0zVGD0ludwtP1g+KmKOjd0g3MQmFGTXTKZPB51cAA==" length="6469002"/>
     </item>
   </channel>
 </rss>
