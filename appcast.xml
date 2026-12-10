@@ -4,15 +4,14 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.7</title>
-      <pubDate>Thu, 10 Dec 2026 03:49:42 +0000</pubDate>
-      <sparkle:version>7</sparkle:version>
-      <sparkle:shortVersionString>0.7</sparkle:shortVersionString>
+      <title>Airborne 0.8</title>
+      <pubDate>Thu, 10 Dec 2026 17:35:33 +0000</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>0.8</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.7</h3><ul><li>Your flight: a departures board that flips to your destination, with big airport codes and live departure and arrival times.</li>
-<li>Choose your seat: the plane flies in and zooms to first class. Each column is a class: Study, Work, Reading or Creative.</li>
-<li>If a second copy of Airborne opens, it offers to close the first, so your logbook doesn't get mixed up.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.7-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="RZzbhNVAuPruyFfUG/YSDAbdI8Qm4amUDuXIhFfRhynjeZ/T90vmbSXHJzcWlBOxGAhgnzfrhB4le1rkERyfBQ==" length="6586048"/>
+      <description><![CDATA[<h3>New in Airborne 0.8</h3><ul><li>Air miles: every flight you land earns 10 miles for each minute. Flights you have already landed count too.</li>
+<li>See your total on the home screen and in your Profile, and each flight's miles in the logbook.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.8-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="/w+pcAWgw6Agkhr6Cuo24PFivedqncEDpPYS6WRDE5rDZx0qr8gKgleeq/cl3RGOXyTzC3RcVAg49/xvIDnJAw==" length="6588615"/>
     </item>
   </channel>
 </rss>
