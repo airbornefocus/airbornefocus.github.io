@@ -4,15 +4,15 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.6</title>
-      <pubDate>Thu, 10 Dec 2026 02:52:01 +0000</pubDate>
-      <sparkle:version>6</sparkle:version>
-      <sparkle:shortVersionString>0.6</sparkle:shortVersionString>
+      <title>Airborne 0.7</title>
+      <pubDate>Thu, 10 Dec 2026 03:49:42 +0000</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>0.7</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.6</h3><ul><li>Choose your seat: after Check in, a whole plane flies in and you pick a first class seat. Each row is a class: Study, Work, Reading or Creative.</li>
-<li>Continue sends the plane off and brings in your window.</li>
-<li>App blocking is now called Airplane mode.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.6-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="jCAuVKW331O8OsTuxyy3Mjiv9UkLHLwSYbVOZ+d7yklSg0zVGD0ludwtP1g+KmKOjd0g3MQmFGTXTKZPB51cAA==" length="6469002"/>
+      <description><![CDATA[<h3>New in Airborne 0.7</h3><ul><li>Your flight: a departures board that flips to your destination, with big airport codes and live departure and arrival times.</li>
+<li>Choose your seat: the plane flies in and zooms to first class. Each column is a class: Study, Work, Reading or Creative.</li>
+<li>If a second copy of Airborne opens, it offers to close the first, so your logbook doesn't get mixed up.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.7-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="RZzbhNVAuPruyFfUG/YSDAbdI8Qm4amUDuXIhFfRhynjeZ/T90vmbSXHJzcWlBOxGAhgnzfrhB4le1rkERyfBQ==" length="6586048"/>
     </item>
   </channel>
 </rss>
