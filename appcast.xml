@@ -9,7 +9,7 @@
       <sparkle:version>8</sparkle:version>
       <sparkle:shortVersionString>0.8</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.8</h3><ul><li>Air miles: every flight you land earns 10 miles for each minute. Flights you have already landed count too.</li>
+      <description><![CDATA[<h3>New in Airborne 0.8</h3><ul><li>Miles: every flight you land earns 10 miles for each minute. Flights you have already landed count too.</li>
 <li>See your total on the home screen and in your Profile, and each flight's miles in the logbook.</li></ul>]]></description>
       <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.8-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="/w+pcAWgw6Agkhr6Cuo24PFivedqncEDpPYS6WRDE5rDZx0qr8gKgleeq/cl3RGOXyTzC3RcVAg49/xvIDnJAw==" length="6588615"/>
     </item>
