@@ -16,6 +16,11 @@
   --s-l: 24px; --s-xl: 32px; --s-xxl: 48px; --s-page: 96px;
 
   --r-large: 24px; --r-medium: 16px; --r-small: 8px;
+
+  /* Motion: one set of speeds for the whole site, the same as the app. Always ease-out. */
+  --press: 140ms; --menu: 180ms; --panel: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --press-scale: 0.97;
   color-scheme: light; /* Always white, like apple.com, even when the Mac is in dark mode. */
 }
 
@@ -92,9 +97,34 @@ p { margin: 0; }
   font: inherit;
   cursor: pointer;
 }
-.button:hover { text-decoration: none; filter: brightness(1.08); }
-.button[aria-disabled="true"] { opacity: 0.55; cursor: default; filter: none; }
+.button:hover { text-decoration: none; }
+.button[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 .button.quiet { background: var(--surface); color: var(--text); }
+
+/* Every button that works: a little darker under the pointer, 97% while pressed. */
+.button, .give-up, .menu-button {
+  transition: transform var(--press) var(--ease-out), filter var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
+}
+@media (hover: hover) {
+  .button:not([aria-disabled="true"], :disabled):hover { filter: brightness(0.9); }
+  .give-up:hover { background-color: color-mix(in srgb, var(--text) 14%, transparent); }
+  .menu-button:hover { background-color: var(--surface); }
+}
+:is(.button:not([aria-disabled="true"], :disabled), .give-up, .menu-button):active {
+  transform: scale(var(--press-scale));
+}
+/* Download: both labels share one spot, so the button never changes size. */
+[data-download] { display: inline-grid; justify-items: center; }
+[data-download] > span { grid-area: 1 / 1; transition: opacity var(--menu) var(--ease-out); }
+[data-download] .started, [data-download].on .label { opacity: 0; }
+[data-download].on .started { opacity: 1; }
+[data-download].on { animation: pulse var(--panel) var(--ease-out); }
+@keyframes pulse { 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+/* A clear ring when you move with the Tab key. Mouse clicks don't show it. */
+:is(a, button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:is(.button, .give-up):focus-visible { border-radius: 999px; }
+.menu-button:focus-visible { border-radius: var(--r-small); outline-offset: 0; }
 
 /* Sections */
 section { padding: var(--s-page) 0; }
@@ -116,6 +146,38 @@ section + section { border-top: 1px solid var(--line); }
   margin: 0 auto;
   border-radius: 12px;
   box-shadow: var(--shadow);
+}
+
+/* Click a screenshot to see it larger (shots.js). */
+.shot-button {
+  display: block; width: fit-content; max-width: 100%; margin: 0 auto; padding: 0;
+  border: 0; border-radius: 12px; background: none; cursor: zoom-in;
+  transition: transform var(--press) var(--ease-out), filter var(--press) var(--ease-out);
+}
+@media (hover: hover) { .shot-button:hover { filter: brightness(0.97); } }
+.shot-button:active { transform: scale(var(--press-scale)); }
+.shot-button:focus-visible { border-radius: 12px; }
+.viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: var(--s-m); border: 0; background: none; cursor: zoom-out;
+}
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop {
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+.viewer img {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: calc(100dvh - var(--s-m) * 2);
+  border-radius: 12px; box-shadow: var(--shadow);
+}
+.viewer .button { position: absolute; top: var(--s-m); right: var(--s-m); }
+.viewing { overflow: hidden; }
+/* Growing and shrinking. Clicks go straight through to the page while it moves. */
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: var(--panel); animation-timing-function: var(--ease-out);
 }
 
 /* Three steps */
@@ -157,7 +219,7 @@ section + section { border-top: 1px solid var(--line); }
 
 /* Pro list */
 .benefits { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-m);
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .benefits li { display: flex; gap: var(--s-s); align-items: flex-start; }
 .dot {
   flex: none; width: 32px; height: 32px; border-radius: var(--r-small);
@@ -184,8 +246,9 @@ section + section { border-top: 1px solid var(--line); }
 .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: var(--s-m); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--text-2); font-weight: 400; }
-.faq details[open] summary::after { content: "\2212"; }
-.faq details p { margin-top: var(--s-xs); color: var(--text-2); }
+.faq details[open]:not(.closing) summary::after { content: "\2212"; }
+@media (hover: hover) { .faq summary:hover, .faq summary:hover::after { color: var(--accent); } }
+.faq details p { padding-top: var(--s-xs); color: var(--text-2); }
 
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: var(--s-xl) 0; font-size: 14px; color: var(--text-2); }
@@ -202,28 +265,24 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
 
 /* ---------- Motion (motion.js). Off with Reduce motion. ---------- */
 
-:root { --spring: cubic-bezier(0.22, 1, 0.36, 1); --pop: cubic-bezier(0.34, 1.4, 0.64, 1); }
-
-/* Hero: the icon pops in, then the words rise one after another. */
-.motion .hero .icon { animation: pop 0.9s var(--pop) both; }
-.motion .hero h1 { animation: rise 0.9s var(--spring) 0.15s both; }
-.motion .hero .subtitle { animation: rise 0.9s var(--spring) 0.25s both; }
-.motion .hero .lead { animation: rise 0.9s var(--spring) 0.35s both; }
-.motion .hero .actions { animation: rise 0.9s var(--spring) 0.45s both; }
-.motion .hero .demo { animation: rise 1s var(--spring) 0.55s both; }
-.motion .hero .shot img { transform-origin: 50% 100%; will-change: transform; }
-
-@keyframes pop { from { opacity: 0; transform: scale(0.6) translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-
-/* Rise in on scroll. */
-.motion .reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s ease var(--delay, 0ms), transform 0.9s var(--spring) var(--delay, 0ms);
+/* Hero: everything is there at once. Only the plane moves: it follows this line once (motion.js).
+   The top of the arc sits behind the middle of the icon, at any width. */
+.hero { isolation: isolate; }
+.hero .wrap { position: relative; }
+.hero-route {
+  position: absolute; z-index: -1; pointer-events: none; overflow: visible;
+  left: var(--s-l); width: calc(100% - var(--s-l) * 2); height: auto;
+  top: 64px; transform: translateY(-40%);
 }
-.motion .reveal.shown { opacity: 1; transform: none; }
+.hero-route .route-line { stroke-dasharray: 2000; stroke-dashoffset: 2000; }
+.hero-route .route-plane path { transform: scale(1.6); }
+@media (max-width: 600px) {
+  .hero-route :is(.route-track, .route-line) { stroke-width: 6; }
+  .hero-route .route-track { stroke-dasharray: 4 20; }
+  .hero-route .route-end { r: 10px; }
+  .hero-route .route-plane path { transform: scale(2.6); }
+}
+
 .motion .feature .shot img { will-change: transform; }
 
 /* The route in "How a flight works". */
@@ -231,35 +290,46 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
 .route svg { display: block; width: 100%; height: auto; overflow: visible; }
 .route-track { fill: none; stroke: var(--line); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
 .route-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-.no-motion .route-line { stroke-dasharray: none; }
+.no-motion .route .route-line { stroke-dasharray: none; }
 .route-end { fill: var(--accent); }
-.route-end.to { fill: var(--text-2); transition: fill 0.4s ease; }
-.route.landed .route-end.to { fill: var(--accent); }
+.route-end.to { fill: var(--text-2); transition: fill var(--menu) var(--ease-out); }
+.landed .route-end.to { fill: var(--accent); }
 .route text { fill: var(--text-2); font: 600 15px var(--font); letter-spacing: 0.04em; }
 .route.landed text.to { fill: var(--accent); }
 .route-plane-bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15)); }
 .route-plane path { fill: var(--accent); }
-.no-motion .route-plane { transform: translate(740px, 110px); }
+.no-motion .route .route-plane { transform: translate(740px, 110px); }
 
-/* Small touches: cards and buttons respond to the pointer. */
-.card, .button { transition: transform 0.35s var(--spring), box-shadow 0.35s ease, filter 0.2s ease; }
+/* Small touch: cards lift a little under the pointer. */
+.card { transition: transform var(--menu) var(--ease-out), box-shadow var(--menu) var(--ease-out); }
 .motion .plans .card:hover, .motion .steps .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.motion .button:not([aria-disabled="true"]):hover { transform: scale(1.03); }
-.motion .button:not([aria-disabled="true"]):active { transform: scale(0.98); }
 
-/* FAQ answers slide open where the browser supports it. */
+/* FAQ answers open in place. site.js measures each answer (--answer); without it, browsers
+   that can animate to "auto" still do, and the rest just open. */
 :root { interpolate-size: allow-keywords; }
 .motion .faq details::details-content {
   height: 0; overflow: clip;
-  transition: height 0.35s var(--spring), content-visibility 0.35s allow-discrete;
+  transition: height var(--panel) var(--ease-out);
 }
-.motion .faq details[open]::details-content { height: auto; }
-.faq summary::after { transition: transform 0.3s var(--spring); }
+.motion .faq details[open]:not(.closing)::details-content { height: var(--answer, auto); }
+/* Reduce Motion: the answer only fades. */
+.no-motion .faq details::details-content {
+  opacity: 0; transition: opacity var(--menu) var(--ease-out);
+}
+.no-motion .faq details[open]:not(.closing)::details-content { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Nothing moves or changes size. Short fades and colour changes stay. */
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, filter, background-color, fill !important;
+  }
+  :root { --press-scale: 1; }
+  .nav .links { transition-property: opacity, visibility !important; transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--menu); }
+  .button:not([aria-disabled="true"], :disabled):active { filter: brightness(0.8); }
+  :is(.give-up, .menu-button):active { background-color: color-mix(in srgb, var(--text) 20%, transparent); }
 }
-.motion .reveal.settled { transition: transform 0.35s var(--spring), box-shadow 0.35s ease; }
 
 /* ---------- Live demo: the plane window from the app (demo.js) ---------- */
 /* Sizes match the app: a 300 x 400 pane, 24 of cabin wall, corner 110. Cabin colours match Theme.Cabin. */
@@ -341,13 +411,14 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid color-mix(in srgb, #fff 35%, transparent);
   text-align: left;
-  transition: opacity 0.4s ease, scale 0.5s var(--spring);
+  transition: opacity 0.4s ease, scale 0.5s var(--ease-out), visibility 0.4s;
 }
 .plane-window[data-state="flying"] :is(.flight, .pass) { transition: none; }
 .plane-window:not([data-state="boarding"]) .pass,
 .plane-window:not([data-state="flying"]) .flight,
 .plane-window:not([data-state="landed"]):not([data-state="diverted"]) .done {
   opacity: 0; scale: 0.94; pointer-events: none;
+  visibility: hidden; /* So the Tab key skips buttons on hidden cards. */
 }
 
 .glass-card small { display: block; font-size: 12px; color: var(--text-2); }
@@ -399,7 +470,7 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
   cursor: grab; touch-action: none; outline: none; z-index: 2;
 }
 .shade.dragging { cursor: grabbing; }
-.shade.settling { transition: height 0.25s var(--spring); }
+.shade.settling { transition: height 0.25s var(--ease-out); }
 /* Take-off: the shade snaps shut, then springs back up past its resting spot and settles. */
 .shade.snapping { transition: height 0.12s ease-in; }
 .shade.bouncing { transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -411,7 +482,7 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
   opacity: 0; transition: opacity 0.3s ease;
 }
 .shade-text.on { opacity: 1; }
-.motion .plane-window.wiggle .shade { animation: nudge 1.4s var(--spring) 1.2s 1 none; }
+.motion .plane-window.wiggle .shade { animation: nudge 1.4s var(--ease-out) 2s 1 none; }
 @keyframes nudge { 0%, 100% { height: calc(var(--pane-h) * 0.1); } 35% { height: calc(var(--pane-h) * 0.22); } }
 
 /* ---------- Coming later tag ---------- */
@@ -444,11 +515,11 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
 /* ---------- Phone menu ---------- */
 .menu-button {
   display: none; margin-left: auto; width: 40px; height: 40px;
-  border: 0; background: none; cursor: pointer; position: relative;
+  border: 0; border-radius: var(--r-small); background: none; cursor: pointer; position: relative;
 }
 .menu-button span {
   position: absolute; left: 11px; right: 11px; height: 1.5px; border-radius: 2px;
-  background: var(--text); transition: transform 0.3s var(--spring);
+  background: var(--text); transition: transform var(--menu) var(--ease-out);
 }
 .menu-button span:first-child { top: 16px; }
 .menu-button span:last-child { top: 23px; }
@@ -457,18 +528,19 @@ footer .links { display: flex; gap: var(--s-l); margin-left: auto; }
 
 @media (max-width: 600px) {
   .menu-button { display: block; }
-  .nav .links {
+  .nav:has(.menu-button) .links {
     position: absolute; left: 0; right: 0; top: 100%;
     flex-direction: column; gap: 0; margin: 0;
     padding: var(--s-xs) var(--s-l) var(--s-m);
     background: var(--bg); border-bottom: 1px solid var(--line);
     font-size: 21px; font-weight: 600;
-    opacity: 0; translate: 0 -8px; pointer-events: none; visibility: hidden;
-    transition: opacity 0.25s ease, translate 0.3s var(--spring), visibility 0s 0.3s;
+    /* Grows from the menu button, and shrinks back into it. */
+    transform-origin: calc(100% - var(--s-l) - 20px) 0;
+    opacity: 0; transform: scale(0.95); pointer-events: none; visibility: hidden;
+    transition: opacity var(--menu) var(--ease-out), visibility var(--menu), transform var(--menu) var(--ease-out);
   }
-  .nav .links a { padding: var(--s-s) 0; }
+  .nav:has(.menu-button) .links a { padding: var(--s-s) 0; }
   .nav.open .links {
-    opacity: 1; translate: 0 0; pointer-events: auto; visibility: visible;
-    transition: opacity 0.25s ease, translate 0.3s var(--spring), visibility 0s;
+    opacity: 1; transform: none; pointer-events: auto; visibility: visible;
   }
 }

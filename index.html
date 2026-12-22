@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Airborne app icon next to a plane window showing a boarding pass from Vancouver to Portland.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>
     // Anything that isn't a Mac (phones, tablets, Windows, Chromebooks, Linux) gets a "for Mac" note
     // instead of the download. iPads report as a Mac, but have touch and iOS's navigator.standalone.
@@ -26,9 +26,10 @@
       if (!isMac) document.documentElement.classList.add("not-mac");
     })();
   </script>
-  <script src="motion.js?v=2" defer></script>
-  <script src="demo.js?v=2" defer></script>
-  <script src="site.js?v=2" defer></script>
+  <script src="motion.js?v=7" defer></script>
+  <script src="demo.js?v=7" defer></script>
+  <script src="site.js?v=7" defer></script>
+  <script src="shots.js?v=7" defer></script>
 </head>
 <body>
 
@@ -53,13 +54,22 @@
 
     <section class="hero">
       <div class="wrap">
+        <!-- A plane flies this line once when the page opens (motion.js). It sits behind the icon. -->
+        <svg class="hero-route" viewBox="0 0 1000 300" aria-hidden="true">
+          <path class="route-track" d="M40 300 Q500 -60 960 300"/>
+          <path class="route-line" d="M40 300 Q500 -60 960 300"/>
+          <circle class="route-end" cx="40" cy="300" r="5"/>
+          <circle class="route-end to" cx="960" cy="300" r="5"/>
+          <g class="route-plane" transform="translate(40 300) rotate(-38)"><path d="M10 0 Q10 -1.5 8 -1.5 L3 -1.5 L-2 -9 L-5 -9 L-2.5 -1.5 L-7 -1.5 L-9 -4.5 L-10.5 -4.5 L-9.5 0 L-10.5 4.5 L-9 4.5 L-7 1.5 L-2.5 1.5 L-5 9 L-2 9 L3 1.5 L8 1.5 Q10 1.5 10 0 Z"/></g>
+        </svg>
         <img class="icon" src="images/icon.png" alt="The Airborne app icon: a plane window with a plane and a cloud outside.">
         <h1>Airborne</h1>
         <p class="subtitle">Focus Flights</p>
         <p class="lead">Turn focus time into a flight. Pick a task and a time, board your flight, and stay in your seat until you land.</p>
         <div class="actions">
           <div class="for-mac">
-            <a class="button big" href="https://github.com/airbornefocus/airbornefocus.github.io/releases/latest/download/Airborne.zip">Download the free beta</a>
+            <a class="button big" href="https://github.com/airbornefocus/airbornefocus.github.io/releases/latest/download/Airborne.zip" data-download><span class="label">Download the free beta</span><span class="started" aria-hidden="true">Download started</span></a>
+            <span class="visually-hidden" role="status" id="download-status"></span>
             <p class="small secondary">For Macs with macOS 26 or later. Every feature is free during the beta.<br><a href="#install">How to open it</a></p>
           </div>
           <div class="for-phone card">
@@ -172,7 +182,7 @@
             <p class="secondary">Your flight lives in the menu bar: time left, your checklist and where you're headed. Close the window and the flight keeps going.</p>
           </div>
           <div class="shot">
-            <img src="images/menubar.png" width="530" height="944" alt="The Airborne menu bar panel showing 24 minutes left on a flight to Portland and a checklist.">
+            <img src="images/menubar.png" width="530" height="596" alt="The Airborne menu bar panel showing 24 minutes left on a flight to Portland and a checklist.">
           </div>
         </div>
 
