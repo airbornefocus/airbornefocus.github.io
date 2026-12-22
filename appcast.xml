@@ -4,22 +4,20 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.9</title>
-      <pubDate>Sun, 13 Dec 2026 04:29:14 +0000</pubDate>
-      <sparkle:version>9</sparkle:version>
-      <sparkle:shortVersionString>0.9</sparkle:shortVersionString>
+      <title>Airborne 0.10</title>
+      <pubDate>Tue, 22 Dec 2026 04:04:14 +0000</pubDate>
+      <sparkle:version>10</sparkle:version>
+      <sparkle:shortVersionString>0.10</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.9</h3><ul><li>Golden skies: some flights take off under golden skies. Land without turning back to find a numbered Golden Jet, see it on your Profile and fly it with a gold boarding pass.</li>
-<li>No limit: fly for as long as you like, then land now at the nearest airport.</li>
-<li>Status levels from Blue to Diamond, earned with your miles.</li>
-<li>Share flight: a picture of your route to save or share, from the landing screen or the logbook.</li>
-<li>Remind me to fly: a daily notification at a time you pick, in Settings > General.</li>
-<li>The black box makes smooth timelapse clips, and you can watch your flight back on landing.</li>
-<li>Skip seat selection, and your last seat in each class is remembered.</li>
-<li>A shorter welcome, one colour for each class, and an easier to read timer over the map.</li>
-<li>Flights save their progress every 30 seconds, so quitting mid-flight keeps your time.</li>
-<li>Clearer wording: Miles instead of Air miles, Turned back instead of Flight diverted.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.9-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="sxnN9lWRGyK98B66J9yr7d5WusKfvpkBd9RxW1TbCZbKT7rou1ncUEnz4onkTdYtPRZG4YwZxpQFmhA6El5mAw==" length="6973343"/>
+      <description><![CDATA[<h3>New in Airborne 0.10</h3><ul><li>Apple Music works as well as Spotify. Airborne follows whichever is open, or you can pick one from the menu on the music card.</li>
+<li>Continue a flight you didn't finish, from the home screen or the logbook.</li>
+<li>Rename tasks, steps and flights after you add them.</li>
+<li>Planes now unlock with your status level. Any plane you already have stays yours.</li>
+<li>Smoother buttons, screens and task ticks, and a short landing moment you can click to skip.</li>
+<li>Long flights draw their route correctly, with the plane on the line.</li>
+<li>A clearer Golden Jet reveal and a new dark gold boarding pass.</li>
+<li>The guide has a Skip button on every page but the last.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.10-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="R4y2YOo5CxhjNiXlgBfrziu7BJwCtp9xAqi0vDneYJdHmVfFsrsc3uABorRN44d50vCIqJBSUQbXldBoSeaCBQ==" length="7399013"/>
     </item>
   </channel>
 </rss>
