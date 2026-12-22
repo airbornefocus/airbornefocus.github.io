@@ -114,6 +114,7 @@
       large.width = picture.naturalWidth;
       large.height = picture.naturalHeight;
       large.alt = picture.alt;
+      large.style.borderRadius = getComputedStyle(picture).borderRadius;
     }
     show(true);
   }

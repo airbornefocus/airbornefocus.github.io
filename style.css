@@ -157,6 +157,9 @@ section + section { border-top: 1px solid var(--line); }
 @media (hover: hover) { .shot-button:hover { filter: brightness(0.97); } }
 .shot-button:active { transform: scale(var(--press-scale)); }
 .shot-button:focus-visible { border-radius: 12px; }
+.section-head:has(+ .shot) > * { text-wrap: balance; }
+/* A whole Mac window: its own corners are rounder. */
+.shot.wide :is(img, .shot-button) { border-radius: 2.9% / 3.8%; }
 .viewer {
   width: 100vw; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: var(--s-m); border: 0; background: none; cursor: zoom-out;
