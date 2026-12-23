@@ -186,11 +186,19 @@ section + section { border-top: 1px solid var(--line); }
 /* Three steps */
 .steps { display: grid; gap: var(--s-l); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .steps.four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-/* Phones and tablets see a note instead of the download (the "not-mac" class is set in the page head). */
+/* Phones and tablets get a way to send the link to their Mac instead of the download
+   (the "not-mac" class is set in the page head). */
 .for-mac { display: grid; gap: var(--s-s); justify-items: center; }
 .for-phone { display: none; max-width: 360px; text-align: center; }
 .not-mac .for-mac { display: none; }
-.not-mac .for-phone { display: block; }
+.not-mac .for-phone { display: grid; gap: var(--s-s); justify-items: center; }
+.for-phone h3 { margin: 0; }
+.for-phone .button[hidden] { display: none; }
+/* Less room above the icon, so the whole button shows without scrolling, even in the shorter
+   browsers inside TikTok and Instagram. */
+@media (max-width: 600px) { .not-mac .hero { padding-top: var(--s-xxl); } }
+/* The address can be typed or copied by hand if nothing else works. */
+.for-phone .address { font-weight: 600; user-select: all; -webkit-user-select: all; }
 .button.big { font-size: 1.1rem; padding: var(--s-m) var(--s-xl); }
 #install .later { margin-top: var(--s-xxl); display: grid; gap: var(--s-s); justify-items: center; text-align: center; }
 .card {
