@@ -1,4 +1,5 @@
-// Small page helpers: the phone menu, the FAQ, the Download button and the launch signup box.
+// Small page helpers: the phone menu, the FAQ, the Download button, Send it to my Mac and the
+// launch signup box.
 
 (function () {
   // ---------- Phone menu ----------
@@ -64,6 +65,53 @@
       }, 2000);
     });
   });
+
+  // ---------- Send it to my Mac (phones) ----------
+  // Opens the phone's own share menu with the link. Nothing is sent to us. Some browsers inside
+  // other apps have no share menu, so there the button copies the link. With neither, the button
+  // stays hidden and the address under it is there to type.
+  const send = document.getElementById("send-to-mac");
+  const sendNote = document.getElementById("send-note");
+  if (send && sendNote) {
+    const link = { title: "Airborne for Mac", url: "https://airbornefocus.github.io/" };
+    let shares = typeof navigator.share === "function";
+    const copies = Boolean(navigator.clipboard && navigator.clipboard.writeText);
+
+    const setUp = () => {
+      send.hidden = !shares && !copies;
+      send.textContent = shares ? "Send it to my Mac" : "Copy the link";
+      if (!send.hidden) {
+        sendNote.textContent = shares
+          ? "Message or email it to yourself, or type this address on your Mac:"
+          : "Paste it in a message to yourself, or type this address on your Mac:";
+      }
+    };
+    setUp();
+
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(link.url);
+        sendNote.textContent = "Link copied. Send it to yourself, then open it on your Mac:";
+      } catch {
+        sendNote.textContent = "That didn't work here. Type this address on your Mac:";
+      }
+    };
+
+    send.addEventListener("click", async () => {
+      if (!shares) return copy();
+      try {
+        await navigator.share(link);
+        sendNote.textContent = "Now open the link on your Mac:";
+      } catch (error) {
+        // They closed the share menu, or tapped twice while it was open.
+        if (error.name === "AbortError" || error.name === "InvalidStateError") return;
+        // This browser says it can share but can't. Copy from now on.
+        shares = false;
+        setUp();
+        if (copies) copy(); else sendNote.textContent = "That didn't work here. Type this address on your Mac:";
+      }
+    });
+  }
 
   // ---------- Launch signup ----------
   // data-endpoint is the form service address (for example https://formspree.io/f/xxxxxx).
