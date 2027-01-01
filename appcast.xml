@@ -4,20 +4,14 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.10</title>
-      <pubDate>Tue, 22 Dec 2026 04:04:14 +0000</pubDate>
-      <sparkle:version>10</sparkle:version>
-      <sparkle:shortVersionString>0.10</sparkle:shortVersionString>
+      <title>Airborne 0.11</title>
+      <pubDate>Fri, 01 Jan 2027 12:07:15 +0000</pubDate>
+      <sparkle:version>11</sparkle:version>
+      <sparkle:shortVersionString>0.11</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.10</h3><ul><li>Apple Music works as well as Spotify. Airborne follows whichever is open, or you can pick one from the menu on the music card.</li>
-<li>Continue a flight you didn't finish, from the home screen or the logbook.</li>
-<li>Rename tasks, steps and flights after you add them.</li>
-<li>Planes now unlock with your status level. Any plane you already have stays yours.</li>
-<li>Smoother buttons, screens and task ticks, and a short landing moment you can click to skip.</li>
-<li>Long flights draw their route correctly, with the plane on the line.</li>
-<li>A clearer Golden Jet reveal and a new dark gold boarding pass.</li>
-<li>The guide has a Skip button on every page but the last.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.10-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="R4y2YOo5CxhjNiXlgBfrziu7BJwCtp9xAqi0vDneYJdHmVfFsrsc3uABorRN44d50vCIqJBSUQbXldBoSeaCBQ==" length="7399013"/>
+      <description><![CDATA[<h3>New in Airborne 0.11</h3><ul><li>Airplane mode can block websites too. Add them in Settings, under Airplane mode. It works in Safari, Chrome, Edge and more, but not Firefox. Your Mac asks for permission the first time.</li>
+<li>The About window has links to the privacy policy, the terms and the licenses.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.11-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="TrtfczOqJl8Y05peLx7pdRmjDhEnhDTXQKGUVN3M3xo044ibNGeT30DMQMHDuLe5B33Wlg4iLQglPOnLvb92CQ==" length="7490387"/>
     </item>
   </channel>
 </rss>
