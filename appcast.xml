@@ -4,14 +4,13 @@
     <title>Airborne updates</title>
     <link>https://airbornefocus.github.io</link>
     <item>
-      <title>Airborne 0.11</title>
-      <pubDate>Fri, 01 Jan 2027 12:07:15 +0000</pubDate>
-      <sparkle:version>11</sparkle:version>
-      <sparkle:shortVersionString>0.11</sparkle:shortVersionString>
+      <title>Airborne 0.12</title>
+      <pubDate>Fri, 01 Jan 2027 14:03:23 +0000</pubDate>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>0.12</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>New in Airborne 0.11</h3><ul><li>Airplane mode can block websites too. Add them in Settings, under Airplane mode. It works in Safari, Chrome, Edge and more, but not Firefox. Your Mac asks for permission the first time.</li>
-<li>The About window has links to the privacy policy, the terms and the licenses.</li></ul>]]></description>
-      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.11-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="TrtfczOqJl8Y05peLx7pdRmjDhEnhDTXQKGUVN3M3xo044ibNGeT30DMQMHDuLe5B33Wlg4iLQglPOnLvb92CQ==" length="7490387"/>
+      <description><![CDATA[<h3>New in Airborne 0.12</h3><ul><li>Rename a flight while you're flying. Click its name or the pencil next to it, on the flight screen or in the menu bar.</li></ul>]]></description>
+      <enclosure url="https://github.com/airbornefocus/airbornefocus.github.io/releases/download/v0.12-beta/Airborne.zip" type="application/octet-stream" sparkle:edSignature="YOM7fvkcoGL2BkqJ03+xo2g6A0W6UdfduuX1GICru4Zb6x9db67QhqoXwHin+gpPo1YOxMStzrjUDurmXc5ZBQ==" length="7511225"/>
     </item>
   </channel>
 </rss>
